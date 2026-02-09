@@ -2,6 +2,7 @@ package net.engineeringdigest.journalApp.Controller;
 
 
 import net.engineeringdigest.journalApp.JournalEntry.JournalEntry;
+import org.bson.types.ObjectId;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -11,9 +12,9 @@ import java.util.Map;
 
 
 @RestController
-@RequestMapping("/journal")
+@RequestMapping("/_journal")
 public class JournalEntryController {
-private Map<Long,JournalEntry> journalEntries = new HashMap();
+private Map<ObjectId,JournalEntry> journalEntries = new HashMap();
 
 @GetMapping
 public List<JournalEntry> getAll(){
@@ -27,17 +28,17 @@ return true;
 }
 
 @GetMapping("id/{myId}")
-public JournalEntry getJournalEntryById(@PathVariable long myId){
+public JournalEntry getJournalEntryById(@PathVariable ObjectId myId){
    return journalEntries.get(myId);
 }
 
 @DeleteMapping("Id/{myId}")
-public JournalEntry deleteEntryById(@PathVariable long myId){
+public JournalEntry deleteEntryById(@PathVariable ObjectId myId){
     return journalEntries.remove(myId);
 }
 
 @PutMapping("/id/{myId}")
-public JournalEntry updateJournalById(@PathVariable long myId, @RequestBody JournalEntry myEntry){
+public JournalEntry updateJournalById(@PathVariable ObjectId myId, @RequestBody JournalEntry myEntry){
   return   journalEntries.put(myId,myEntry);
 }
 }
